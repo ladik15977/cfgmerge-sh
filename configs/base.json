@@ -1,0 +1,16 @@
+{
+  "service": {
+    "name": "env-audit",
+    "timeout": 30
+  },
+  "paths": {
+    "root": "/srv/audit",
+    "reports": "reports"
+  },
+  "checks": ["permissions", "owners"],
+  "features": {
+    "strict": false,
+    "redact": true
+  },
+  "debug": true
+}
