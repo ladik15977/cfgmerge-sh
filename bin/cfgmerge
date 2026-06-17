@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+root_dir=$(cd -- "$script_dir/.." && pwd)
+fallback="$root_dir/lib/merge_json.py"
+
+if [[ ! -f "$fallback" ]]; then
+  echo "cfgmerge: missing fallback: $fallback" >&2
+  exit 2
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "cfgmerge: python3 is required" >&2
+  exit 127
+fi
+
+if [[ $# -eq 0 ]]; then
+  set -- "$root_dir/configs/base.json" "$root_dir/configs/overlay.json" "$root_dir/configs/local.json"
+fi
+
+exec python3 "$fallback" "$@"
