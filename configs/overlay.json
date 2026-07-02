@@ -1,0 +1,10 @@
+{
+  "service": {
+    "timeout": 45
+  },
+  "checks": ["permissions", "secrets"],
+  "features": {
+    "strict": true
+  },
+  "debug": null
+}

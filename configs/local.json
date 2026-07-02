@@ -1,0 +1,11 @@
+{
+  "paths": {
+    "reports": "local/reports"
+  },
+  "features": {
+    "redact": false
+  },
+  "labels": {
+    "env": "local"
+  }
+}
